@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manifester — Bring Your Dreams to Life</title>
+  <meta name="description" content="The most powerful manifestation app — affirmations, 369 method, vision board, AI coach, breathwork, moon phases & more. Free & open source." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple: #7c3aed; --indigo: #4f46e5; --pink: #ec4899;
+      --gold: #f59e0b; --teal: #14b8a6;
+      --dark: #07071a; --card: rgba(255,255,255,0.05);
+      --card2: rgba(255,255,255,0.03); --border: rgba(255,255,255,0.1);
+      --text: #e2e8f0; --muted: #64748b; --soft: #94a3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dark); color: var(--text);
+      overflow-x: hidden; line-height: 1.6;
+    }
+
+    /* ── STARS ── */
+    #stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse at 15% 40%, rgba(124,58,237,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, rgba(236,72,153,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(79,70,229,0.12) 0%, transparent 50%),
+        var(--dark);
+    }
+    #stars::before, #stars::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 22% 65%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 48% 28%, rgba(255,255,255,1) 0%, transparent 100%),
+        radial-gradient(1px 1px at 73% 82%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 91% 44%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 33% 91%, rgba(200,180,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 62% 8%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 14% 38%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 82% 71%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(2px 2px at 44% 54%, rgba(255,200,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 58% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 3% 78%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 95% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 37% 47%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 67% 60%, rgba(200,220,255,0.6) 0%, transparent 100%);
+      animation: twinkle 7s ease-in-out infinite alternate;
+    }
+    #stars::after {
+      background-image:
+        radial-gradient(1px 1px at 5% 88%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 28% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 54% 72%, rgba(255,255,255,1) 0%, transparent 100%),
+        radial-gradient(1px 1px at 71% 33%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 87% 92%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(2px 2px at 19% 74%, rgba(180,160,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 64% 51%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 42% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 76% 48%, rgba(255,220,200,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 11% 55%, rgba(255,255,255,0.6) 0%, transparent 100%);
+      animation-delay: 3.5s;
+    }
+    @keyframes twinkle { from { opacity: 0.5; } to { opacity: 1; } }
+
+    /* ── LAYOUT ── */
+    .wrap { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem; position: sticky; top: 0; z-index: 200;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(7,7,26,0.75);
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 900; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #a78bfa, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links a {
+      color: var(--soft); text-decoration: none; font-size: 0.88rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff !important; padding: 0.5rem 1.2rem;
+      border-radius: 999px; font-weight: 700 !important;
+      box-shadow: 0 0 20px rgba(124,58,237,0.4);
+      transition: box-shadow 0.25s, transform 0.25s !important;
+    }
+    .nav-cta:hover { box-shadow: 0 0 30px rgba(124,58,237,0.7) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--soft); border-radius: 2px; transition: 0.3s; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem; border-radius: 999px; font-weight: 700;
+      font-size: 1rem; text-decoration: none; cursor: pointer;
+      transition: all 0.25s; border: none; white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #fff; box-shadow: 0 0 28px rgba(124,58,237,0.5);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 44px rgba(124,58,237,0.75); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--card); border-color: rgba(255,255,255,0.22); }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center; padding: 8rem 2rem 6rem;
+      max-width: 860px; margin: 0 auto; position: relative;
+    }
+    .hero-badge {
+      display: inline-block; padding: 0.4rem 1.1rem;
+      border-radius: 999px; margin-bottom: 1.75rem;
+      background: rgba(124,58,237,0.18);
+      border: 1px solid rgba(167,139,250,0.4);
+      color: #c4b5fd; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900;
+      line-height: 1.08; letter-spacing: -2px; margin-bottom: 1.5rem;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #a78bfa 0%, #f472b6 50%, #fbbf24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.18rem; color: var(--soft); line-height: 1.75;
+      max-width: 580px; margin: 0 auto 2.75rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(90px);
+      pointer-events: none;
+    }
+    .hero-orb-1 { width: 500px; height: 500px; top: -10%; left: -15%;
+      background: radial-gradient(circle, rgba(124,58,237,0.25), transparent); }
+    .hero-orb-2 { width: 400px; height: 400px; top: 0; right: -10%;
+      background: radial-gradient(circle, rgba(236,72,153,0.18), transparent); }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.025);
+      padding: 1.5rem 2rem;
+    }
+    .proof-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .proof-item { text-align: center; }
+    .proof-num {
+      font-size: 1.8rem; font-weight: 900;
+      background: linear-gradient(135deg, #a78bfa, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .proof-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ── SECTION COMMONS ── */
+    .sec { padding: 6rem 2rem; }
+    .sec-inner { max-width: 1160px; margin: 0 auto; }
+    .sec-tag {
+      text-align: center; color: #a78bfa; font-size: 0.75rem;
+      font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .sec-title {
+      text-align: center; font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; line-height: 1.15;
+    }
+    .sec-sub {
+      text-align: center; color: var(--soft); max-width: 520px;
+      margin: 0 auto 4rem; line-height: 1.75; font-size: 1.05rem;
+    }
+
+    /* ── FEATURES GRID ── */
+    .features-section { background: transparent; }
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .feat-grid { grid-template-columns: 1fr; } }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem; padding: 2rem;
+      transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+      position: relative; overflow: hidden;
+    }
+    .feat-card::before {
+      content: ''; position: absolute;
+      inset: 0; border-radius: inherit;
+      background: linear-gradient(135deg, rgba(124,58,237,0.08), transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feat-card:hover { transform: translateY(-6px); border-color: rgba(167,139,250,0.35); box-shadow: 0 16px 48px rgba(124,58,237,0.18); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-emoji { font-size: 2.6rem; margin-bottom: 1rem; display: block; line-height: 1; }
+    .feat-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .feat-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+    .feat-tag {
+      display: inline-block; margin-top: 1rem;
+      padding: 0.2rem 0.7rem; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+      background: rgba(167,139,250,0.15); color: #c4b5fd;
+      border: 1px solid rgba(167,139,250,0.25);
+    }
+
+    /* ── HIGHLIGHT FEATURE (AI) ── */
+    .ai-highlight {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(236,72,153,0.08));
+      border: 1px solid rgba(167,139,250,0.25);
+      border-radius: 2rem; padding: 3.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center; margin-top: 1.25rem;
+    }
+    @media (max-width: 720px) { .ai-highlight { grid-template-columns: 1fr; padding: 2rem; } }
+    .ai-highlight-text h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 900; letter-spacing: -0.5px; margin-bottom: 1rem;
+    }
+    .ai-highlight-text p { color: var(--soft); line-height: 1.75; margin-bottom: 1.5rem; }
+    .ai-chip-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .ai-chip {
+      padding: 0.35rem 0.9rem; border-radius: 999px;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--soft);
+    }
+    .ai-mock {
+      background: rgba(0,0,0,0.35); border: 1px solid var(--border);
+      border-radius: 1.25rem; overflow: hidden;
+    }
+    .ai-mock-header {
+      padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ai-mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .ai-mock-title { font-size: 0.8rem; color: var(--soft); font-weight: 600; margin-left: 0.5rem; }
+    .ai-mock-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .ai-msg {
+      padding: 0.75rem 1rem; border-radius: 1rem;
+      font-size: 0.82rem; line-height: 1.55; max-width: 85%;
+    }
+    .ai-msg-bot { background: rgba(124,58,237,0.2); color: #ddd6fe; align-self: flex-start; border-bottom-left-radius: 0.25rem; }
+    .ai-msg-user { background: rgba(255,255,255,0.08); color: var(--soft); align-self: flex-end; border-bottom-right-radius: 0.25rem; }
+
+    /* ── HOW IT WORKS ── */
+    .how-section {
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    @media (max-width: 700px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      text-align: center; padding: 2.5rem 1.75rem;
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 1.5rem;
+    }
+    .step-num-wrap {
+      width: 60px; height: 60px; margin: 0 auto 1.5rem;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      font-weight: 900; font-size: 1.3rem;
+      box-shadow: 0 0 24px rgba(124,58,237,0.5);
+    }
+    .step-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .step-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+    /* ── FEATURE SHOWCASE (bento) ── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+    @media (max-width: 860px) { .bento-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .bento-grid { grid-template-columns: 1fr; } }
+    .bento-card {
+      border-radius: 1.5rem; padding: 2rem;
+      border: 1px solid var(--border); overflow: hidden; position: relative;
+    }
+    .bento-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.4rem; }
+    .bento-card p { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+    .bento-emoji { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+    .bento-big { grid-column: 1; grid-row: 1 / 3; background: linear-gradient(145deg, rgba(124,58,237,0.15), rgba(79,70,229,0.08)); }
+    .bento-b { background: linear-gradient(145deg, rgba(236,72,153,0.12), rgba(124,58,237,0.06)); }
+    .bento-c { background: linear-gradient(145deg, rgba(245,158,11,0.1), transparent); }
+    .bento-d { background: linear-gradient(145deg, rgba(20,184,166,0.1), transparent); }
+    .bento-e { background: linear-gradient(145deg, rgba(124,58,237,0.08), transparent); }
+
+    /* Moon visual */
+    .moon-visual {
+      width: 100px; height: 100px; border-radius: 50%; margin: 1.5rem auto;
+      background: radial-gradient(circle at 35% 35%, #f6d860, #e8a000);
+      box-shadow: 0 0 40px rgba(245,158,11,0.5), inset -15px -5px 0 rgba(0,0,0,0.25);
+      position: relative;
+    }
+    /* 369 visual */
+    .nums-369 { display: flex; gap: 0.5rem; margin-top: 1.5rem; justify-content: center; }
+    .num-circle {
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 900;
+    }
+    .nc-3 { background: rgba(167,139,250,0.2); color: #a78bfa; }
+    .nc-6 { background: rgba(236,72,153,0.2); color: #f472b6; }
+    .nc-9 { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    /* Breathe visual */
+    .breathe-ring {
+      width: 80px; height: 80px; border-radius: 50%; margin: 1.5rem auto;
+      background: linear-gradient(135deg, rgba(124,58,237,0.4), rgba(236,72,153,0.3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; color: #ddd6fe;
+      box-shadow: 0 0 30px rgba(124,58,237,0.4);
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(124,58,237,0.4); }
+      50% { transform: scale(1.15); box-shadow: 0 0 50px rgba(124,58,237,0.6); }
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-section { background: transparent; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    @media (max-width: 800px) { .testi-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 500px) { .testi-grid { grid-template-columns: 1fr; } }
+    .testi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 1.25rem; padding: 1.75rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(124,58,237,0.15); }
+    .stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 0.75rem; letter-spacing: 2px; }
+    .testi-text { color: var(--soft); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testi-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 700; font-size: 0.88rem; }
+    .testi-role { color: var(--muted); font-size: 0.75rem; }
+
+    /* ── FAQ ── */
+    .faq-section { background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .faq-item {
+      border: 1px solid var(--border); border-radius: 1rem;
+      overflow: hidden; background: var(--card2);
+    }
+    .faq-q {
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text); cursor: pointer; font-size: 0.97rem; font-weight: 700;
+      padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+    }
+    .faq-q:hover { color: #a78bfa; }
+    .faq-arrow {
+      font-size: 0.75rem; transition: transform 0.3s; flex-shrink: 0;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); color: #a78bfa; }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+      color: var(--muted); font-size: 0.9rem; line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.25rem; }
+
+    /* ── CTA BANNER ── */
+    .cta-section { padding: 7rem 2rem; text-align: center; position: relative; overflow: hidden; }
+    .cta-orb {
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.22), transparent);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      filter: blur(80px); pointer-events: none;
+    }
+    .cta-section h2 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900;
+      letter-spacing: -1px; margin-bottom: 1rem; line-height: 1.15;
+    }
+    .cta-section p { color: var(--soft); font-size: 1.1rem; margin-bottom: 2.5rem; }
+    .cta-badges {
+      display: flex; gap: 0.75rem; justify-content: center;
+      flex-wrap: wrap; margin-top: 2rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 1rem; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--soft);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      max-width: 1160px; margin: 0 auto;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 700px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    @media (max-width: 420px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-top: 0.75rem; max-width: 240px; }
+    .footer-col h4 { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--soft); margin-bottom: 1rem; }
+    .footer-col a {
+      display: block; color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      margin-bottom: 0.5rem; transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #a78bfa; }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      color: var(--muted); font-size: 0.82rem;
+    }
+    .gh-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--muted); text-decoration: none; font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .gh-link:hover { color: var(--text); }
+    .gh-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; left: 0; right: 0; padding: 1.5rem 2rem;
+        background: rgba(7,7,26,0.97); border-bottom: 1px solid var(--border);
+        gap: 1.25rem;
+      }
+    }
+
+    /* ── SCROLL FADE IN ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <div id="stars"></div>
+
+  <div class="wrap">
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="logo">✦ Manifester</a>
+      <div class="nav-links" id="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#showcase">Tools</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/khanishk6619-cmyk" target="_blank" rel="noopener">GitHub</a>
+        <a href="app.html" class="nav-cta">Launch App ✦</a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="this.classList.toggle('open'); document.getElementById('nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-badge">✦ Your manifestation companion</div>
+      <h1>Attract the life<br/>you <span class="grad">truly deserve</span></h1>
+      <p class="hero-sub">12 powerful tools — affirmations, 369 method, vision board, AI coaching, breathwork, moon phases & more — all in one beautiful free app.</p>
+      <div class="hero-cta">
+        <a href="app.html" class="btn btn-primary">Start Manifesting Free ✦</a>
+        <a href="https://github.com/khanishk6619-cmyk" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+    </section>
+
+    <!-- PROOF BAR -->
+    <div class="proof-bar reveal">
+      <div class="proof-inner">
+        <div class="proof-item"><div class="proof-num">12</div><div class="proof-label">Manifestation Tools</div></div>
+        <div class="proof-item"><div class="proof-num">100%</div><div class="proof-label">Free Forever</div></div>
+        <div class="proof-item"><div class="proof-num">0</div><div class="proof-label">Data Collected</div></div>
+        <div class="proof-item"><div class="proof-num">∞</div><div class="proof-label">Possibilities</div></div>
+      </div>
+    </div>
+
+    <!-- ALL FEATURES -->
+    <section class="sec features-section" id="features">
+      <div class="sec-inner">
+        <p class="sec-tag reveal">Everything you need</p>
+        <h2 class="sec-title reveal">12 tools. One sacred space.</h2>
+        <p class="sec-sub reveal">Every feature is grounded in proven manifestation science — from Neville Goddard to Joe Dispenza — designed to shift your energy daily.</p>
+        <div class="feat-grid">
+          <div class="feat-card reveal">
+            <span class="feat-emoji">💫</span>
+            <h3>Daily Affirmations</h3>
+            <p>Start each day with powerful positive statements. Shuffle through a curated library, star your favourites, and build your personal collection that rewires your subconscious mind.</p>
+            <span class="feat-tag">Morning practice</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">✍️</span>
+            <h3>Scripting Journal</h3>
+            <p>Write in present tense as if your dreams have already happened. Based on the powerful "scripting" technique — feeling the reality now collapses the gap between where you are and where you want to be.</p>
+            <span class="feat-tag">Neville Goddard</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">3️⃣</span>
+            <h3>369 Method</h3>
+            <p>Write your desire 3× in the morning, 6× in the afternoon, and 9× at night. Nikola Tesla called 3, 6, and 9 the key to the universe — this method harnesses that sacred frequency.</p>
+            <span class="feat-tag">Tesla method</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🎨</span>
+            <h3>Vision Board</h3>
+            <p>Pin your dreams visually with custom emoji cards and colour themes. Seeing your goals daily trains your RAS (Reticular Activating System) to notice opportunities around you.</p>
+            <span class="feat-tag">Visual manifestation</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🙏</span>
+            <h3>Gratitude Journal</h3>
+            <p>Log 3+ things you're grateful for each day. Gratitude is the highest emotional frequency — it signals to the universe that more good is welcome in your life.</p>
+            <span class="feat-tag">High vibration</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">😊</span>
+            <h3>Mood Tracker</h3>
+            <p>Log your emotional state daily across 7 moods. Your emotions are your most powerful manifestation tool — tracking them reveals your energetic patterns over 30 days.</p>
+            <span class="feat-tag">Emotional intelligence</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">✅</span>
+            <h3>Habit Tracker</h3>
+            <p>Build the daily rituals that high-vibration people live by — morning affirmations, meditation, gratitude, reading, exercise, and more. Track streaks and weekly progress.</p>
+            <span class="feat-tag">Daily rituals</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🫁</span>
+            <h3>Breathwork</h3>
+            <p>Three guided techniques: Box Breathing (4-4-4-4) for focus, 4-7-8 for deep sleep, and Diaphragmatic (5-2-5) for calm. Breath is the bridge between mind and body.</p>
+            <span class="feat-tag">Mind-body reset</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🌙</span>
+            <h3>Moon Phase Guide</h3>
+            <p>See today's exact lunar phase with manifestation guidance tuned to each cycle — new moon intentions, full moon releases, waxing growth, waning letting go.</p>
+            <span class="feat-tag">Lunar alignment</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🎯</span>
+            <h3>Goal Tracker</h3>
+            <p>Set intentions with categories, descriptions, and target dates. Update your progress with a visual slider. Completing a goal triggers a confetti celebration — because wins deserve recognition.</p>
+            <span class="feat-tag">Intention setting</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🎙️</span>
+            <h3>Voice Recorder</h3>
+            <p>Record affirmations in your own voice — the most powerful frequency there is. Live waveform visualisation, playback, and named recordings stored privately in your browser.</p>
+            <span class="feat-tag">Your voice = power</span>
+          </div>
+          <div class="feat-card reveal">
+            <span class="feat-emoji">🤖</span>
+            <h3>AI Manifestation Coach</h3>
+            <p>Powered by Claude AI — the most advanced AI model available. Your coach knows Neville Goddard, Abraham Hicks, Joe Dispenza, Wayne Dyer, and every major manifestation technique.</p>
+            <span class="feat-tag">Claude AI</span>
+          </div>
+        </div>
+
+        <!-- AI HIGHLIGHT -->
+        <div class="ai-highlight reveal" style="margin-top: 2rem;">
+          <div class="ai-highlight-text">
+            <h2>Your personal AI coach knows <span class="grad" style="background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">everything</span></h2>
+            <p>Ask anything — SATS technique, scripting, 55×5, two-cup method, pillow method, shadow work, quantum leaping, Hawkins Scale, Law of Assumption. Get deep, personalised guidance instantly.</p>
+            <div class="ai-chip-list">
+              <span class="ai-chip">✨ Today's affirmation</span>
+              <span class="ai-chip">✍️ Write my script</span>
+              <span class="ai-chip">🧠 Clear blocks</span>
+              <span class="ai-chip">🔥 Motivate me</span>
+              <span class="ai-chip">3️⃣ Explain 369</span>
+              <span class="ai-chip">🎯 Best technique</span>
+            </div>
+          </div>
+          <div class="ai-mock">
+            <div class="ai-mock-header">
+              <div class="ai-mock-dot" style="background:#ff5f57"></div>
+              <div class="ai-mock-dot" style="background:#febc2e"></div>
+              <div class="ai-mock-dot" style="background:#28c840"></div>
+              <span class="ai-mock-title">AI Manifestation Coach</span>
+            </div>
+            <div class="ai-mock-body">
+              <div class="ai-msg ai-msg-bot">Hi! I'm your personal Manifestation Coach. I know Neville Goddard, Abraham Hicks, Joe Dispenza & every technique. What shall we work on today? ✨</div>
+              <div class="ai-msg ai-msg-user">How do I use the 369 method properly?</div>
+              <div class="ai-msg ai-msg-bot">The 369 method works because Tesla knew 3, 6, and 9 hold special geometric significance. Write your desire 3× at dawn to plant the seed, 6× at midday to water it, and 9× at night — 9 being the number of completion and universal love — to fully anchor it...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="sec how-section" id="how">
+      <div class="sec-inner">
+        <p class="sec-tag reveal">Simple to start</p>
+        <h2 class="sec-title reveal">From zero to manifesting<br/>in 3 steps</h2>
+        <p class="sec-sub reveal">No account needed. No downloads. Just open the app and begin your journey.</p>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num-wrap">1</div>
+            <h3>Set up your profile</h3>
+            <p>Answer 3 quick questions — your name, your main manifestation goal, and when you practice. The app personalises everything for you instantly.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num-wrap">2</div>
+            <h3>Build your daily ritual</h3>
+            <p>Spend 5–10 minutes each day: read affirmations, log gratitude, do breathwork, script your desires. Small consistent actions compound into massive shifts.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num-wrap">3</div>
+            <h3>Watch the magic unfold</h3>
+            <p>Track your mood, habits, and goals. Celebrate wins. Stay aligned with moon cycles. Talk to your AI coach when you need guidance. Manifestation is a practice — this app keeps you in it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO SHOWCASE -->
+    <section class="sec" id="showcase">
+      <div class="sec-inner">
+        <p class="sec-tag reveal">Highlights</p>
+        <h2 class="sec-title reveal">Designed to raise your vibration</h2>
+        <p class="sec-sub reveal">Every detail — from haptic feedback on every tap to confetti when you hit a goal — is crafted to make manifestation feel alive.</p>
+        <div class="bento-grid">
+          <div class="bento-card bento-big reveal">
+            <span class="bento-emoji">🌙</span>
+            <h3>Real-time Moon Phase</h3>
+            <p>Calculated precisely for today — not approximated. Shows your exact lunar cycle day, percentage through the cycle, and tailored manifestation guidance.</p>
+            <div class="moon-visual"></div>
+            <p style="text-align:center; color: var(--muted); font-size:0.8rem; margin-top:0.5rem;">First Quarter · Day 9 of 29.5</p>
+          </div>
+          <div class="bento-card bento-b reveal">
+            <span class="bento-emoji">3️⃣</span>
+            <h3>369 Method</h3>
+            <p>Visual progress dots show exactly how many times you've written your desire in each session.</p>
+            <div class="nums-369">
+              <div class="num-circle nc-3">3</div>
+              <div class="num-circle nc-6">6</div>
+              <div class="num-circle nc-9">9</div>
+            </div>
+          </div>
+          <div class="bento-card bento-c reveal">
+            <span class="bento-emoji">🎙️</span>
+            <h3>Voice Recorder</h3>
+            <p>Live waveform, precise timer, named recordings. Your voice carries your unique vibrational signature.</p>
+          </div>
+          <div class="bento-card bento-d reveal">
+            <span class="bento-emoji">🫁</span>
+            <h3>Guided Breathwork</h3>
+            <p>Animated breathing circle syncs with your inhale and exhale for a true guided experience.</p>
+            <div class="breathe-ring">Inhale</div>
+          </div>
+          <div class="bento-card bento-e reveal">
+            <span class="bento-emoji">🔥</span>
+            <h3>Streak Tracking</h3>
+            <p>Your daily practice streak lives in the header — a constant reminder of the momentum you're building.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="sec testi-section">
+      <div class="sec-inner">
+        <p class="sec-tag reveal">Community love</p>
+        <h2 class="sec-title reveal">People are manifesting</h2>
+        <p class="sec-sub reveal">Real stories from people who made Manifester part of their daily practice.</p>
+        <div class="testi-grid">
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"The 369 method tab alone changed everything. Having a dedicated place to write my desires 3-6-9 times with progress dots kept me consistent for the first time ever."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:rgba(167,139,250,0.2)">🌸</div>
+              <div><div class="testi-name">Priya M.</div><div class="testi-role">Manifestation practitioner</div></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"The AI coach blew my mind. I asked about the pillow method at 2am and got a detailed, personalised answer. It actually knows this stuff — not generic responses."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:rgba(236,72,153,0.2)">🔮</div>
+              <div><div class="testi-name">Tasha L.</div><div class="testi-role">Law of Assumption student</div></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"I love that it's totally private — nothing goes to any server. My vision board, journal, everything lives in my own browser. That trust matters to me deeply."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:rgba(245,158,11,0.2)">✨</div>
+              <div><div class="testi-name">Jordan K.</div><div class="testi-role">Daily user · 30-day streak</div></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"The moon phase tab is gorgeous and actually useful. I've been syncing my scripting sessions to the lunar cycle and the results have been wild."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:rgba(20,184,166,0.2)">🌙</div>
+              <div><div class="testi-name">Sofia R.</div><div class="testi-role">Lunar manifester</div></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"Recording my affirmations in my own voice through the voice recorder is incredibly powerful. Hearing yourself say it hits different. This feature alone is worth it."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:rgba(124,58,237,0.2)">🎙️</div>
+              <div><div class="testi-name">Marcus T.</div><div class="testi-role">Morning ritual builder</div></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"The onboarding was so thoughtful — asked my name, my goal, when I practice. Then the whole app spoke directly to my intention. It felt alive immediately."</p>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background:rgba(236,72,153,0.2)">💫</div>
+              <div><div class="testi-name">Anika S.</div><div class="testi-role">New to manifestation</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec faq-section" id="faq">
+      <div class="sec-inner">
+        <p class="sec-tag reveal">Questions</p>
+        <h2 class="sec-title reveal">Everything you need to know</h2>
+        <p class="sec-sub reveal">Still curious? Here are the most common questions.</p>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Is Manifester really free? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">Yes — completely free, forever. No subscription, no premium tier, no hidden fees. The app is open source and runs entirely in your browser using localStorage for data storage.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Is my data private? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">Absolutely. Everything — your journal entries, vision board, affirmations, goals, recordings — is stored only in your browser's localStorage and IndexedDB. Nothing is sent to any server. Only the AI Coach feature uses the Anthropic API (with your own key), and your messages go directly to Anthropic.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How does the AI Coach work? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">The AI Coach is powered by Claude — Anthropic's most advanced AI model. You bring your own API key (free at console.anthropic.com), which is stored only in your browser. The AI has been trained on a rich system prompt covering Neville Goddard, Abraham Hicks, Joe Dispenza, Law of Assumption, SATS, 55×5, two-cup method, shadow work, quantum leaping, and more.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do I need to create an account? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">No account needed at all. Just open the app, answer 3 quick onboarding questions, and you're ready to go. Your data persists automatically in your browser between sessions.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Does it work on mobile? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">Yes! The app is fully responsive and designed with mobile in mind. It includes haptic feedback on every tap (on supported devices), ripple animations, and a smooth tab interface that feels native.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Can I use this offline? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">Most features work offline since everything runs in your browser. The only feature that requires internet is the AI Coach (which calls the Anthropic API). All journaling, affirmations, vision board, breathwork, and other tools work without a connection.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              What is the 369 method? <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-a">The 369 method, popularised by Nikola Tesla's belief in 3, 6, and 9 as the keys to the universe, involves writing your desire 3 times in the morning, 6 times in the afternoon, and 9 times at night for 33 or 45 days. The repetition embeds the desire deep into your subconscious mind.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-orb"></div>
+      <h2>Your dream life<br/><span style="background:linear-gradient(135deg,#a78bfa,#f472b6,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">starts today</span></h2>
+      <p>Free. Private. Powerful. No account required.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="app.html" class="btn btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem;">Open Manifester ✦</a>
+        <a href="https://github.com/khanishk6619-cmyk" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Star on GitHub
+        </a>
+      </div>
+      <div class="cta-badges">
+        <span class="badge">🔒 100% Private</span>
+        <span class="badge">⚡ No Account Needed</span>
+        <span class="badge">🌐 Works Offline</span>
+        <span class="badge">📱 Mobile Friendly</span>
+        <span class="badge">🤖 AI Powered</span>
+        <span class="badge">🆓 Forever Free</span>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo" style="font-size:1.3rem;">✦ Manifester</a>
+          <p>Your personal manifestation companion. 12 powerful tools to help you attract, create, and live the life you truly deserve.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Features</h4>
+          <a href="app.html">Affirmations</a>
+          <a href="app.html">369 Method</a>
+          <a href="app.html">Vision Board</a>
+          <a href="app.html">AI Coach</a>
+          <a href="app.html">Moon Phases</a>
+        </div>
+        <div class="footer-col">
+          <h4>More Tools</h4>
+          <a href="app.html">Breathwork</a>
+          <a href="app.html">Scripting</a>
+          <a href="app.html">Gratitude</a>
+          <a href="app.html">Habit Tracker</a>
+          <a href="app.html">Voice Recorder</a>
+        </div>
+        <div class="footer-col">
+          <h4>Links</h4>
+          <a href="app.html">Launch App</a>
+          <a href="https://github.com/khanishk6619-cmyk" target="_blank" rel="noopener">GitHub</a>
+          <a href="#faq">FAQ</a>
+          <a href="#features">Features</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Manifester — Open Source & Free Forever</span>
+        <a href="https://github.com/khanishk6619-cmyk" target="_blank" rel="noopener" class="gh-link">
+          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          khanishk6619-cmyk
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // FAQ toggle
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.07 + 's';
+      observer.observe(el);
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('#nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('nav-links').classList.remove('open');
+        document.getElementById('hamburger').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
